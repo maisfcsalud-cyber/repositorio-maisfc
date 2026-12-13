@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<script>window.REPO_API='https://script.google.com/macros/s/AKfycbx0P-AJs4-ETnRDQiejjqhosS0GvK8lwbZ22J7Fx_03uVa3BYr93QwOvu5AdiDgZ8Et/exec';</script>
+<title>Repositorio MAIS-FC · CESFAM Coltauco</title>
+<style>
+:root{--bg:#f5f4f0;--card:#fcfcfb;--ink:#1d1d1b;--ink2:#55554f;--mut:#86857d;--line:#e1e0d9;--line2:#c3c2b7;--pri:#2f5d62;--soft:#e3ecea}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;color-scheme:light}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 22px 60px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:22px;margin:0 0 4px;font-weight:700;letter-spacing:-.01em}h2{font-size:15px;margin:0 0 10px}
+.sub,.muted{color:var(--ink2);font-size:13px}.muted{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+input[type=text],input[type=url],input[type=email],input[type=search],input:not([type]),input[type=password]{font:inherit;width:100%;border:1px solid var(--line2);border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
+label{display:block;font-size:12px;color:var(--ink2);margin-bottom:10px}label>span{display:block;margin-bottom:4px}
+label.chk{display:flex;gap:8px;align-items:center;font-size:13px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line2);background:#fff;border-radius:8px;padding:8px 14px;color:var(--ink)}
+button.primary{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}button:disabled{opacity:.5;cursor:default}button.small{padding:3px 9px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.tile[aria-current="true"]{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri)}.tile b{font-size:24px;line-height:1.1}.tile span{font-size:12px;color:var(--ink2)}
+.bar{height:5px;background:var(--line);border-radius:3px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--pri)}
+.badge{display:inline-flex;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.si{color:#0a6b0a;background:#e8f6e8;border-color:#bfe3bf}.no{color:#9e2323;background:#fbe9e9;border-color:#efbcbc}.dud{color:#7a5300;background:#fff5dc;border-color:#f5d993}
+.warn{background:#fff5dc;border:1px solid #f5d993;border-radius:10px;padding:10px 14px;margin-bottom:14px}.warn ul{margin:6px 0 0;padding-left:18px}
+.error{color:#9e2323}
+.chip{border-radius:999px;padding:4px 12px;font-size:13px}.chip[aria-pressed="true"]{background:var(--soft);border-color:var(--pri);color:var(--pri)}
+.comp{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+details.ind{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+details.ind>summary{list-style:none;cursor:pointer;padding:10px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:start}
+details.ind>summary::-webkit-details-marker{display:none}
+.iid{font-weight:700;color:var(--pri);white-space:nowrap;font-variant-numeric:tabular-nums}.badges{grid-column:2;display:flex;gap:6px;flex-wrap:wrap}
+.body{padding:2px 14px 14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.f h4{margin:10px 0 2px;font-size:12px;color:var(--ink2);font-weight:600}.f p{margin:0;white-space:pre-line;max-width:78ch}
+.more>summary{cursor:pointer;color:var(--pri);font-size:13px}
+.ev{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.ev h4{margin:0;font-size:13px}.link{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center}.link a{color:var(--pri);word-break:break-word}
+.add{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}.add .full{grid-column:1/-1}
+dialog{border:1px solid var(--line2);border-radius:14px;padding:22px;max-width:380px;width:92%}dialog::backdrop{background:var(--bg);opacity:1}
+dialog .field{margin-bottom:10px}
+@media (max-width:560px){.add{grid-template-columns:1fr}details.ind>summary{grid-template-columns:auto 1fr}}
+@media print{.noprint{display:none!important}}
+</style></head><body><div class="wrap">
+<header><div><h1>Repositorio MAIS-FC</h1><div class="sub">CESFAM Coltauco · Evidencias para la certificación del modelo de atención integral</div></div><div class="row noprint"><span class="muted" id="quien"></span><button id="salir" hidden>Salir</button></div></header>
+<div id="app"><div class="card muted">Para ver el repositorio, ingrese con su correo autorizado.</div></div>
+<p class="muted">Cada ingreso y cada apertura de un enlace con datos personales queda anotado. Los enlaces abren Drive, que además exige su cuenta autorizada.</p>
+</div>
+<script>
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const API = window.REPO_API;
+const isUrl = u => /^https:\/\/[^\s]+$/i.test(u || '');
+async function api(cuerpo) {
+  let r, j;
+  try { r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(cuerpo) }); }
+  catch { throw new Error('Sin conexión. Revise su internet e inténtelo de nuevo.'); }
+  try { j = await r.json(); } catch { throw new Error('El servidor no respondió como se esperaba.'); }
+  if (!j.ok) { const e = new Error(j.error || 'Error'); e.sesion = !!j.sesion; throw e; }
+  return j;
+}
+const S = { token: null, user: null, P: [], I: [], enl: [], oc: {}, tab: '', q: '', fSin: false, fObl: false, fRes: false, open: {}, idle: null };
+const IDLE = 15 * 60 * 1000;
+const enlaces = id => S.enl.filter(l => l.indicador === id);
+const total = id => enlaces(id).length + (S.oc[id] || 0);
+const esRes = i => i.sensible || enlaces(i.id).some(l => l.restringido) || !!S.oc[i.id];
+function touch() { clearTimeout(S.idle); if (S.token) S.idle = setTimeout(() => salir('Sesión cerrada por inactividad.'), IDLE); }
+function salir(aviso) {
+  const t = S.token; if (t) api({ accion: 'salir', token: t }).catch(() => {});
+  try { sessionStorage.removeItem('repo-ses'); } catch {}
+  Object.assign(S, { token: null, user: null, I: [], enl: [], oc: {} }); clearTimeout(S.idle);
+  $('#quien').textContent = ''; $('#salir').hidden = true;
+  $('#app').replaceChildren(Object.assign(el('div', 'card muted', aviso || 'Sesión cerrada.')));
+  ingresar();
+}
+/* ----- acceso con código al correo ----- */
+let accediendo = null;
+function ingresar() {
+  if (accediendo) return accediendo;
+  return accediendo = new Promise(listo => {
+    const d = document.createElement('dialog'); d.id = 'acceso';
+    d.innerHTML = `<h2>Repositorio MAIS-FC</h2><p class="muted">Ingrese con su correo autorizado. Le enviaremos un código de 6 dígitos.</p>
+      <form id="f1"><label class="field"><span>Correo</span><input type="email" name="correo" required autocomplete="email"></label><div class="row"><button class="primary">Enviar código</button></div></form>
+      <form id="f2" hidden><label class="field"><span>Código de 6 dígitos</span><input name="codigo" required inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000"></label><div class="row"><button class="primary">Entrar</button><button type="button" id="otro">Otro correo o código nuevo</button></div></form>
+      <p id="msg" role="status" class="muted"></p>`;
+    document.body.appendChild(d);
+    d.oncancel = e => e.preventDefault();
+    d.showModal();
+    let correo = '';
+    const msg = t => $('#msg', d).textContent = t;
+    const ocupado = async (form, texto, fn) => { const b = $('button', form); b.disabled = true; msg(texto); try { await fn(); } catch (e) { msg('⚠ ' + e.message); } b.disabled = false; };
+    $('#f1', d).onsubmit = e => {
+      e.preventDefault(); correo = e.target.elements.correo.value.trim().toLowerCase();
+      ocupado(e.target, 'Enviando…', async () => {
+        const j = await api({ accion: 'pedirCodigo', email: correo });
+        $('#f1', d).hidden = true; $('#f2', d).hidden = false; $('[name=codigo]', d).value = ''; $('[name=codigo]', d).focus();
+        msg(j.mensaje + ' Revise también la carpeta de spam.');
+      });
+    };
+    $('#otro', d).onclick = () => { $('#f1', d).hidden = false; $('#f2', d).hidden = true; msg(''); };
+    $('#f2', d).onsubmit = e => {
+      e.preventDefault();
+      ocupado(e.target, 'Comprobando…', async () => {
+        const j = await api({ accion: 'verificarCodigo', email: correo, codigo: e.target.elements.codigo.value.trim() });
+        S.token = j.token; accediendo = null; d.close(); d.remove(); await cargar(); listo();
+      });
+    };
+  });
+}
+async function cargar() {
+  try {
+    const j = await api({ accion: 'datos', token: S.token });
+    S.P = j.principios; S.I = j.indicadores; S.enl = j.enlaces; S.oc = j.ocultos; S.user = j.usuario;
+    if (!S.tab || (S.tab !== 'obligatorios' && !S.P.some(p => p.pre === S.tab))) S.tab = S.P[0] ? S.P[0].pre : '';
+    $('#quien').textContent = `${S.user.nombre || S.user.correo} · ${S.user.rol}${S.user.ver ? ' · ve datos personales' : ' · sin acceso a datos personales'}`; $('#salir').hidden = false;
+    touch(); dibujar();
+  } catch (e) { if (e.sesion) { S.token = null; accediendo = null; ingresar(); } else $('#app').replaceChildren(el('p', 'error', 'No se pudieron cargar los datos: ' + e.message)); }
+}
+/* ----- vista ----- */
+function indsDe(clave) { return clave === 'obligatorios' ? S.I.filter(i => i.obligatorio) : S.I.filter(i => i.id.split(' ')[0] === clave); }
+function dibujar() {
+  const app = $('#app'); app.replaceChildren();
+  const tiles = el('div', 'tiles');
+  const tile = (clave, titulo, inds) => {
+    const w = inds.filter(i => total(i.id) > 0).length;
+    const b = el('button', 'tile'); b.type = 'button'; b.setAttribute('aria-current', String(S.tab === clave));
+    b.append(el('span', null, titulo), el('b', null, `${w} de ${inds.length}`), el('span', null, 'indicadores con enlace'));
+    const bar = el('div', 'bar'), i = el('i'); i.style.width = (inds.length ? Math.round(100 * w / inds.length) : 0) + '%'; bar.append(i); b.append(bar);
+    b.onclick = () => { S.tab = clave; dibujar(); touch(); }; tiles.append(b);
+  };
+  S.P.forEach(p => tile(p.pre, p.titulo, indsDe(p.pre))); tile('obligatorios', 'Obligatorios', indsDe('obligatorios'));
+  app.append(tiles);
+  const p = S.P.find(x => x.pre === S.tab);
+  const cab = el('div', 'card'); cab.append(el('h2', null, S.tab === 'obligatorios' ? 'Indicadores obligatorios' : 'Principio: ' + (p ? p.titulo : '')),
+    el('div', 'sub', S.tab === 'obligatorios' ? 'Son requisito para certificar. Se reúnen los de los tres principios.' : (p ? p.proposito : '')));
+  app.append(cab);
+  const t = el('div', 'row noprint'); t.style.marginBottom = '10px';
+  const q = el('input'); q.type = 'search'; q.placeholder = 'Buscar indicador o documento'; q.value = S.q; q.setAttribute('aria-label', 'Buscar'); q.style.flex = '1 1 220px'; q.style.width = 'auto';
+  q.oninput = () => { S.q = q.value; lista(); touch(); }; t.append(q);
+  [['fSin', 'Sin enlace'], ['fObl', 'Obligatorios'], ['fRes', 'Datos personales']].forEach(([k, n]) => {
+    const c = el('button', 'chip', n); c.type = 'button'; c.setAttribute('aria-pressed', String(S[k])); c.onclick = () => { S[k] = !S[k]; c.setAttribute('aria-pressed', String(S[k])); lista(); }; t.append(c);
+  });
+  app.append(t); const l = el('div'); l.id = 'lista'; app.append(l); lista();
+}
+function lista() {
+  const box = $('#lista'); box.replaceChildren(); const q = S.q.trim().toLowerCase(); let ult = '', n = 0;
+  indsDe(S.tab).forEach(i => {
+    const ls = enlaces(i.id);
+    if (S.fSin && total(i.id)) return; if (S.fObl && !i.obligatorio) return; if (S.fRes && !esRes(i)) return;
+    if (q && (i.id + ' ' + i.nombre + ' ' + i.mv + ' ' + ls.map(x => x.nombre).join(' ')).toLowerCase().indexOf(q) < 0) return;
+    const grupo = S.tab === 'obligatorios' ? (S.P.find(p => p.pre === i.id.split(' ')[0]) || {}).titulo + ' · ' + i.componente : i.componente;
+    if (grupo !== ult) { box.append(el('div', 'comp', grupo)); ult = grupo; }
+    box.append(tarjeta(i, ls)); n++;
+  });
+  if (!n) box.append(el('p', 'muted', 'Ningún indicador coincide con el filtro.'));
+}
+function campo(h, x, pa) { if (!x) return; const f = el('div', 'f'); f.append(el('h4', null, h), el('p', null, x)); pa.append(f); }
+function tarjeta(i, ls) {
+  const d = el('details', 'ind'); if (S.open[i.id]) d.open = true; d.ontoggle = () => { S.open[i.id] = d.open; };
+  const tot = total(i.id), s = el('summary');
+  s.append(el('span', 'iid', i.id), el('span', null, i.nombre), el('span', 'muted', tot ? tot + (tot === 1 ? ' enlace' : ' enlaces') : 'Sin enlace'));
+  const bd = el('div', 'badges');
+  if (i.obligatorio) bd.append(el('span', 'badge dud', 'Obligatorio'));
+  if (esRes(i)) bd.append(el('span', 'badge no', 'Datos personales'));
+  if (tot) bd.append(el('span', 'badge si', 'Con evidencia'));
+  s.append(bd); d.append(s);
+  const b = el('div', 'body'); b.append(el('div', 'sub', i.objetivo));
+  campo('Medio de verificación', i.mv, b); campo('Mínimo requerido', i.minimo, b);
+  const m = el('details', 'more'); m.append(el('summary', null, 'Cálculo, puntaje y notas de la pauta')); const mb = el('div');
+  [['Mecanismo de cálculo', i.calculo], ['Puntaje', i.puntaje], ['Observaciones', i.obs], ['REM', i.rem], ['Instrumentos y formatos', i.drive]].forEach(([h, x]) => campo(h, x, mb)); m.append(mb); b.append(m);
+  const e = el('div', 'ev'); e.append(el('h4', null, 'Evidencia en Drive'));
+  if (!ls.length && !S.oc[i.id]) e.append(el('div', 'muted', 'Aún no hay enlaces para este indicador.'));
+  ls.forEach(l => {
+    const r = el('div', 'link');
+    if (isUrl(l.url)) { const a = el('a', null, l.nombre); a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.onclick = () => { touch(); if (l.restringido) api({ accion: 'abrio', token: S.token, id: l.id }).catch(() => {}); }; r.append(a); } else r.append(el('span', null, l.nombre));
+    if (l.restringido) r.append(el('span', 'badge no', 'Restringido · datos personales'), el('span', l.bloqueado ? 'badge si' : 'badge dud', l.bloqueado ? 'Descarga bloqueada (confirmado)' : 'Descarga sin confirmar en Drive'));
+    if (S.user.rol === 'admin') { const x = el('button', 'small', 'Quitar'); x.type = 'button'; x.onclick = () => { x.disabled = true; api({ accion: 'quitar', token: S.token, id: l.id }).then(cargar).catch(falla); }; r.append(x); }
+    e.append(r);
+  });
+  if (S.oc[i.id]) e.append(el('div', 'muted', `${S.oc[i.id]} ${S.oc[i.id] === 1 ? 'enlace restringido' : 'enlaces restringidos'} con datos personales. Su cuenta no tiene permiso para verlos.`));
+  if (S.user.rol === 'admin') e.append(formulario(i));
+  b.append(e); d.append(b); return d;
+}
+function falla(e) { if (e.sesion) { S.token = null; accediendo = null; ingresar(); } else alert(e.message); }
+function formulario(i) {
+  const f = el('div', 'add');
+  const n = el('input'); n.type = 'text'; n.placeholder = 'Nombre del documento'; n.maxLength = 150; n.setAttribute('aria-label', 'Nombre del documento');
+  const u = el('input'); u.type = 'url'; u.placeholder = 'https://drive.google.com/...'; u.setAttribute('aria-label', 'Enlace');
+  const l1 = el('label', 'chk full'), c1 = el('input'); c1.type = 'checkbox'; c1.checked = !!i.sensible; l1.append(c1, ' Contiene datos personales de usuarios (solo lo ven cuentas con permiso)');
+  const l2 = el('label', 'chk full'), c2 = el('input'); c2.type = 'checkbox'; l2.append(c2, ' Confirmo que en Drive desactivé descargar, imprimir y copiar para lectores');
+  const row = el('div', 'row full'), ad = el('button', 'primary small', 'Agregar enlace'); ad.type = 'button'; const m = el('span', 'error');
+  ad.onclick = () => {
+    if (!isUrl(u.value.trim())) return m.textContent = 'El enlace debe comenzar con https://';
+    if (!n.value.trim()) return m.textContent = 'Escriba el nombre del documento.';
+    ad.disabled = true; S.open[i.id] = true;
+    api({ accion: 'agregar', token: S.token, enlace: { indicador: i.id, nombre: n.value.trim(), url: u.value.trim(), restringido: c1.checked, bloqueado: c2.checked } }).then(cargar).catch(e => { ad.disabled = false; falla(e); });
+  };
+  row.append(ad, m); f.append(n, u, l1, l2, row); return f;
+}
+$('#salir').onclick = () => salir('Sesión cerrada.');
+document.addEventListener('click', touch, true);
+ingresar();
+</script></body></html>
