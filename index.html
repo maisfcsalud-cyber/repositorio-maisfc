@@ -66,10 +66,10 @@ const IDLE = 15 * 60 * 1000;
 const enlaces = id => S.enl.filter(l => l.indicador === id);
 const total = id => enlaces(id).length + (S.oc[id] || 0);
 const esRes = i => i.sensible || enlaces(i.id).some(l => l.restringido) || !!S.oc[i.id];
-function touch() { clearTimeout(S.idle); if (S.token) S.idle = setTimeout(() => salir('Sesión cerrada por inactividad.'), IDLE); }
+function touch() {}
 function salir(aviso) {
   const t = S.token; if (t) api({ accion: 'salir', token: t }).catch(() => {});
-  try { sessionStorage.removeItem('repo-ses'); } catch {}
+  try { localStorage.removeItem('repo-ses'); } catch {}
   Object.assign(S, { token: null, user: null, I: [], enl: [], oc: {} }); clearTimeout(S.idle);
   $('#quien').textContent = ''; $('#salir').hidden = true;
   $('#app').replaceChildren(Object.assign(el('div', 'card muted', aviso || 'Sesión cerrada.')));
@@ -104,7 +104,7 @@ function ingresar() {
       e.preventDefault();
       ocupado(e.target, 'Comprobando…', async () => {
         const j = await api({ accion: 'verificarCodigo', email: correo, codigo: e.target.elements.codigo.value.trim() });
-        S.token = j.token; accediendo = null; d.close(); d.remove(); await cargar(); listo();
+        S.token = j.token; try { localStorage.setItem('repo-ses', j.token); } catch {} accediendo = null; d.close(); d.remove(); await cargar(); listo();
       });
     };
   });
@@ -116,7 +116,7 @@ async function cargar() {
     if (!S.tab || (S.tab !== 'obligatorios' && !S.P.some(p => p.pre === S.tab))) S.tab = S.P[0] ? S.P[0].pre : '';
     $('#quien').textContent = `${S.user.nombre || S.user.correo} · ${S.user.rol}${S.user.ver ? ' · ve datos personales' : ' · sin acceso a datos personales'}`; $('#salir').hidden = false;
     touch(); dibujar();
-  } catch (e) { if (e.sesion) { S.token = null; accediendo = null; ingresar(); } else $('#app').replaceChildren(el('p', 'error', 'No se pudieron cargar los datos: ' + e.message)); }
+  } catch (e) { if (e.sesion) { S.token = null; try { localStorage.removeItem('repo-ses'); } catch {} accediendo = null; ingresar(); } else $('#app').replaceChildren(el('p', 'error', 'No se pudieron cargar los datos: ' + e.message)); }
 }
 /* ----- vista ----- */
 function indsDe(clave) { return clave === 'obligatorios' ? S.I.filter(i => i.obligatorio) : S.I.filter(i => i.id.split(' ')[0] === clave); }
@@ -201,5 +201,6 @@ function formulario(i) {
 }
 $('#salir').onclick = () => salir('Sesión cerrada.');
 document.addEventListener('click', touch, true);
-ingresar();
+try { S.token = localStorage.getItem('repo-ses'); } catch {}
+if (S.token) cargar(); else ingresar();
 </script></body></html>
